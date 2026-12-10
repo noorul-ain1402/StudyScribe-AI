@@ -416,41 +416,7 @@ font-weight:600; margin-top:8px;">
         # ----------------------------------
         # FRIENDLY ERROR HANDLING
         # ----------------------------------
-
         except Exception as e:
-
-            error_message = str(e).lower()
-
-            if "transcript" in error_message or "caption" in error_message:
-
-                st.error(
-                    "This video doesn't have an accessible transcript. "
-                    "Try another video with captions enabled."
-                )
-
-            elif "video unavailable" in error_message:
-
-                st.error(
-                    "This video is unavailable. It may be private, "
-                    "deleted, or restricted."
-                )
-
-            elif "503" in error_message or "unavailable" in error_message:
-
-                st.error(
-                    "Gemini is temporarily busy. Please try again later."
-                )
-
-            elif "api key" in error_message or "permission" in error_message:
-
-                st.error(
-                    "There is an API authentication issue. "
-                    "Please check your Gemini API key configuration."
-                )
-
-            else:
-
-                st.error(
-                    "Something went wrong while generating your notes. "
-                    "Please check the video URL and try again."
-                )
+            st.error("Something went wrong!")
+            st.write("Here is the actual error:")
+            st.exception(e)
